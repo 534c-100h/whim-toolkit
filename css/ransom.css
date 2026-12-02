@@ -1,0 +1,15 @@
+/* ===== 拼贴匿名信专属 ===== */
+.rn-main{display:flex;flex-direction:column;gap:10px}
+.rn-stage{position:relative;max-width:860px;margin:0 auto}
+/* 预览画布：内部按纸张像素（A4 为 1240×1754）绘制，显示时等比缩放填满右列 */
+#rnCanvas{display:block;width:100%;height:auto;background:#f6f4ee;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.14);cursor:default}
+.rn-loading{position:absolute;left:50%;top:28px;transform:translateX(-50%);margin:0;padding:8px 18px;border-radius:999px;background:rgba(29,33,38,.88);color:#fff;font-size:13px;max-width:80%;text-align:center}
+.rn-status{font-size:12px;color:var(--muted);margin:14px 0 0}
+.rn-gap-hint{margin:6px 0 0;line-height:1.5}
+.rn-missing{font-size:12px;color:var(--danger);margin:6px 0 0}
+#view-ransom textarea{min-height:150px;line-height:1.7}
+.rn-src{margin:8px 0 0;padding-left:18px}
+.rn-src li{margin:7px 0}
+.rn-src summary{cursor:pointer}
+.rn-src ol{margin:4px 0 0;padding-left:18px;max-height:260px;overflow:auto}
+.rn-src a{color:var(--muted);word-break:break-all}

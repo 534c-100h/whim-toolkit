@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Whim Toolkit：摩斯电码圆环、猪圈密码字体、ASCII 二进制字体与小工具集合">
+<meta name="description" content="Whim Toolkit：摩斯电码圆环、猪圈密码字体、ASCII 二进制字体、拼贴匿名信与小工具集合">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='17' fill='none' stroke='%232f6f6a' stroke-width='6' stroke-dasharray='20 6 8 6 4 34' transform='rotate(-90 24 24)'/%3E%3C/svg%3E">
 <title>Whim Toolkit · 工具箱</title>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/morse.css">
 <link rel="stylesheet" href="css/clock.css">
 <link rel="stylesheet" href="css/dategap.css">
+<link rel="stylesheet" href="css/ransom.css">
 </head>
 <body>
 
@@ -22,6 +23,7 @@
       <a href="#/ascii" data-nav="ascii">ASCII 二进制字体</a>
       <a href="#/clock" data-nav="clock">时钟指针角度</a>
       <a href="#/dategap" data-nav="dategap">日期间隔与中点</a>
+      <a href="#/ransom" data-nav="ransom">拼贴匿名信</a>
     </nav>
   </div>
 </header>
@@ -67,6 +69,14 @@
       </span>
       <h2>日期间隔与中点</h2>
       <p>输入两个只有月、日的日期：结束更早时自动按次年算相隔天数，并给出闭区间的正中日期（1 或 2 天），可选是否考虑闰年。</p>
+      <span class="go">打开 →</span>
+    </a>
+    <a class="card" href="#/ransom">
+      <span class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48"><rect width="48" height="48" rx="6" fill="#f6f4ee" stroke="#e3dfd5"/><g transform="rotate(-7 15 19)"><rect x="4" y="12" width="22" height="14" fill="#fff" stroke="#1d2126" stroke-width="1.3"/><text x="15" y="23" font-size="10" font-weight="700" font-family="Georgia,serif" text-anchor="middle" fill="#1d2126">PAY</text></g><g transform="rotate(6 35 18)"><rect x="27" y="9" width="16" height="18" fill="#fff" stroke="#1d2126" stroke-width="1.3"/><text x="35" y="23" font-size="13" font-family="SimSun,serif" text-anchor="middle" fill="#1d2126">钱</text></g><g transform="rotate(4 24 36)"><rect x="6" y="28" width="36" height="14" fill="#fff" stroke="#1d2126" stroke-width="1.3"/><text x="24" y="39" font-size="10" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle" fill="#1d2126">OR ELSE</text></g></svg>
+      </span>
+      <h2>拼贴匿名信</h2>
+      <p>输入一段中英文，用真实报纸版面与网页上剪下来的词和字拼成一封信；可换素材、点选更换，调字号、歪斜、词间距与行间距，导出 PNG、PDF 或 HTML。</p>
       <span class="go">打开 →</span>
     </a>
   </div>
@@ -344,6 +354,88 @@ MORSE RINGS</textarea>
   </div>
 </section>
 
+<!-- ===== 拼贴匿名信 ===== -->
+<section id="view-ransom" class="view">
+  <div class="tool">
+    <aside class="panel">
+      <h1>拼贴匿名信</h1>
+      <p class="sub">用真实报纸版面与网页上剪下来的词和字，拼成一封信</p>
+
+      <label for="rnText">信的内容（中英文均可，换行即分段）</label>
+      <textarea id="rnText" rows="9" spellcheck="false">把一百万装进黑色手提包，
+明天午夜十二点，放在公园东门的长椅下面。
+
+不许报警，不许告诉任何人。
+THIS IS YOUR LAST CHANCE.</textarea>
+
+      <label for="rnSize">字号（px）</label>
+      <div class="row">
+        <input type="range" id="rnSize" min="24" max="96" step="1" value="56">
+        <input type="number" id="rnSizeNum" min="24" max="96" step="1" value="56" aria-label="字号数值">
+      </div>
+
+      <label for="rnTilt">歪斜程度（°）</label>
+      <div class="row">
+        <input type="range" id="rnTilt" min="0" max="12" step="0.5" value="3">
+        <input type="number" id="rnTiltNum" min="0" max="12" step="0.5" value="3" aria-label="歪斜程度数值">
+      </div>
+
+      <label for="rnWord">词间距（%）</label>
+      <div class="row">
+        <input type="range" id="rnWord" min="0" max="300" step="10" value="100">
+        <input type="number" id="rnWordNum" min="0" max="300" step="10" value="100" aria-label="词间距数值">
+      </div>
+
+      <label for="rnLine">行间距（%）</label>
+      <div class="row">
+        <input type="range" id="rnLine" min="0" max="300" step="10" value="100">
+        <input type="number" id="rnLineNum" min="0" max="300" step="10" value="100" aria-label="行间距数值">
+      </div>
+      <p class="hint rn-gap-hint">都是 100% 为适中、0% 紧贴、越大越稀疏。词间距指字与字之间看得见的空隙；两者都是整体水平，每一处的实际间距在它的基础上随机起伏。</p>
+
+      <label>纸张</label>
+      <div class="seg" id="rnPaper">
+        <button type="button" data-v="white" class="on">白纸</button>
+        <button type="button" data-v="cream">米黄</button>
+        <button type="button" data-v="kraft">牛皮纸</button>
+        <button type="button" data-v="dark">黑纸</button>
+      </div>
+
+      <label>纸型</label>
+      <div class="seg" id="rnSheet">
+        <button type="button" data-v="a4" class="on">A4 竖版</button>
+        <button type="button" data-v="a4l">A4 横版</button>
+        <button type="button" data-v="sq">方形</button>
+      </div>
+
+      <label class="check"><input type="checkbox" id="rnTape" checked>胶带贴纸</label>
+      <label class="check"><input type="checkbox" id="rnFit" checked>放不进一页时自动缩小字号</label>
+
+      <button class="btn" id="rnShuffle">换一批素材</button>
+      <button class="btn" id="rnSavePng">保存为 PNG</button>
+      <button class="btn ghost" id="rnSavePdf">保存为 PDF</button>
+      <button class="btn ghost" id="rnSaveHtml">保存为 HTML</button>
+
+      <p class="rn-status" id="rnStatus"></p>
+      <p class="rn-missing" id="rnMissing" hidden></p>
+
+      <p class="tip">每一个词、每一个字都是从真实的报纸印刷版面或网页上原样剪下来的截图（不是用字体现排的）：常用词存有多种字体样式，同一段文字里重复出现的词会尽量换着用；素材库里没有的英文单词用真实的单个字母裁片拼出来，没有的汉字用虚线框标出，不会伪造。点击预览里的词或字，可以单独更换它的裁片。</p>
+      <details class="how">
+        <summary>素材来源</summary>
+        <div id="rnSources"><p>素材库尚未加载。</p></div>
+      </details>
+    </aside>
+
+    <main class="tmain rn-main">
+      <div class="rn-stage">
+        <canvas id="rnCanvas" width="1240" height="1754" aria-label="拼贴匿名信预览，点击其中的词可更换裁片"></canvas>
+        <p class="rn-loading" id="rnLoading">正在加载素材库…</p>
+      </div>
+      <p class="hint">长宽按 150 dpi 的纸张像素计（A4 为 1240×1754）；PNG 与 PDF 即预览的原始分辨率，HTML 里每个裁片是独立的图片元素，可继续编辑。</p>
+    </main>
+  </div>
+</section>
+
 <!-- 脚本按依赖顺序引入：fonts → common → router → 各工具 -->
 <script src="js/fonts.js"></script>
 <script src="js/common.js"></script>
@@ -353,5 +445,6 @@ MORSE RINGS</textarea>
 <script src="js/ascii.js"></script>
 <script src="js/clock.js"></script>
 <script src="js/dategap.js"></script>
+<script src="js/ransom.js"></script>
 </body>
 </html>
